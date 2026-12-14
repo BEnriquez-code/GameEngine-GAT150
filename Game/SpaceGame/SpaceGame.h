@@ -26,7 +26,6 @@ public:
 	void Shutdown() override;
 
 	void Update(float dt, const std::vector<nu::Vector2>& mousePoints);
-	void Update(float dt) override;
 	void Draw(class nu::Renderer& renderer) override;
 
 	float PointToLineSegDistance(const nu::Vector2& A, const nu::Vector2& B, const nu::Vector2& C);

@@ -25,19 +25,22 @@
     <Filter Include="Assets">
       <UniqueIdentifier>{9be99544-fcd2-4984-90bc-757ce2f30044}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Assets\SpaceGame">
+      <UniqueIdentifier>{ea764fa0-3fa4-4fdd-99da-963fb4dac668}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\SpriteGame">
+      <UniqueIdentifier>{fd87613c-6ea8-418f-a53a-0029c670c710}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Build\Assets\SpaceGame\Tilemaps\world.json">
       <Filter>Tilemaps</Filter>
     </None>
-    <None Include="..\Build\Assets\Animations\bat_idle.json">
-      <Filter>Assets</Filter>
-    </None>
     <None Include="..\Build\Assets\SpaceGame\Data\scene.json">
-      <Filter>Assets</Filter>
+      <Filter>Assets\SpaceGame</Filter>
     </None>
-    <None Include="..\Build\Assets\SpaceGame\Data\level.json">
-      <Filter>Assets</Filter>
+    <None Include="..\Build\Assets\SpriteGame\Data\scene.json">
+      <Filter>Assets\SpriteGame</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

@@ -13,7 +13,7 @@ namespace nu {
 		m_angularVelocity *= 1.0f / ((1.0f) + m_angularDamping * dt);
 
 		Vector2 position = GetOwner()->GetTransform().position;
-		position += m_angularVelocity * dt;
+		position += m_velocity * dt;
 		GetOwner()->SetPosition(position);
 
 		float rotation = GetOwner()->GetTransform().rotation;

@@ -21,25 +21,6 @@
                 }
             ]
         },
-        {
-            "type": "Actor",
-            "prototype": false,
-            "name": "Tilemap",
-            "tag": "Ground",
-            "active": true,
-            "persistent": true,
-            "transform": {
-                "position": [ 0.0, 0.0],
-                "rotation": 0.0,
-                "scale": 3.0
-            },
-            "components": [
-                {
-                    "type": "TilemapRendererComponent",
-                    "tilemap_name": "Tilemaps/world.json"
-                }
-            ]
-        },
 
         {
             "name": "PlayerPrototype",
@@ -53,7 +34,7 @@
             "transform": {
                 "position": [ 640.0, 512.0 ],
                 "rotation": 0.0,
-                "scale": 3.0
+                "scale": 1.0
             },
             "components": [
                 {

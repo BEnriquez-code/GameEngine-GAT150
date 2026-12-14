@@ -38,6 +38,9 @@ namespace nu
 		SDL_SetDefaultTextureScaleMode(m_renderer, SDL_SCALEMODE_PIXELART);
 		SDL_SetRenderVSync(m_renderer, 1);
 
+        m_width = width;
+        m_height = height;
+
         return true;
     }
 
@@ -101,6 +104,16 @@ namespace nu
 
     void Renderer::DrawTexture(const Texture& texture, const Rect& source, float x, float y, float angle, float scale, bool flipH) const{
         
+        if (!texture.m_texture) {
+            std::cerr << "Error: Texture is null or not loaded." << std::endl;
+            return;
+        }
+
+         if (source.w == 0 || source.h == 0) {
+                std::cerr << "Error: Source(w,h) is zero or not loaded. " << std::endl;
+                return;
+          }
+
         float cameraX = (m_cameraEnabled) ? (m_camera.x - m_width * 0.5f) : 0.0f;
         float cameraY = (m_cameraEnabled) ? (m_camera.y - m_height * 0.5f) : 0.0f;
         

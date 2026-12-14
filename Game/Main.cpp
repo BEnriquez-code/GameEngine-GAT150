@@ -21,10 +21,10 @@ using namespace nu;
 
 
 int main() {
-    SetWorkingDirectory("Assets");
    
     //Intialization
     Engine::Get().Initialize();
+    SetWorkingDirectory("Assets");
 
     SpriteGame game;
     game.Initialize();

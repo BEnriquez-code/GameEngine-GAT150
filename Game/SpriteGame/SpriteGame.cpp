@@ -102,9 +102,8 @@ void SpriteGame::Update(float dt){
 
 void SpriteGame::Draw(Renderer& renderer) {
 
+	renderer.SetCameraEnabled(false);
 	
-	m_scene->Draw(renderer);
-
 	switch (m_gameState) {
 
 	case SpriteGame::GameState::Title:
@@ -116,7 +115,7 @@ void SpriteGame::Draw(Renderer& renderer) {
 	case SpriteGame::GameState::StartLevel:
 		break;
 	case SpriteGame::GameState::Game:
-		renderer.DrawTexture(*m_backgroundTexture, 0.0f, 0.0f,  0.0f, 0.0f, false);
+		
 		m_scene->Draw(renderer);
 		Engine::Get().GetPS().Draw(Engine::Get().GetRenderer());
 
@@ -135,9 +134,8 @@ void SpriteGame::Draw(Renderer& renderer) {
 	default:
 		break;
 	}
-
-	
-	
+	renderer.SetCameraEnabled();
+	Game::Draw(renderer);
 }
 
 
@@ -171,10 +169,14 @@ void SpriteGame::SpawnPlayer() {
 
 void SpriteGame::SpawnEnemy() {
 	auto enemy = Factory::Instance().Create<Actor>("EnemyPrototype");
+	if (auto* player = m_scene->FindByTag<Actor>("Player")) {
+		float a = RandomFloat(0.0f, math::TWO_PI);
+		enemy->SetPosition(player->GetTransform().position + Vector2{ cosf(a), sinf(a) } *1100.0f);
+	}
 	m_scene->AddActor(std::move(enemy));
 }
 
 void SpriteGame::Shutdown() {
-	m_scene.release();
+	m_scene.reset();
 	m_scene = nullptr;
 }

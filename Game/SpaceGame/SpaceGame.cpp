@@ -104,12 +104,10 @@ void SpaceGame::Update(float dt, const std::vector<nu::Vector2>& mousePoints) {
 	m_scene->Update(dt);
 }
 
-void SpaceGame::Update(float dt)
-{
-}
+
 
 void SpaceGame::Draw(Renderer& renderer) {
-	renderer.SetCameraEnabled(false);
+	//renderer.SetCameraEnabled(false);
 	m_scene->Draw(renderer);
 
 	switch (m_gameState) {
@@ -123,9 +121,13 @@ void SpaceGame::Draw(Renderer& renderer) {
 	case SpaceGame::GameState::StartLevel:
 		break;
 	case SpaceGame::GameState::Game:
-		renderer.DrawTexture(*m_backgroundTexture, 0.0f, 0.0f,  0.0f, 0.0f, false);
+		renderer.DrawTexture(*m_backgroundTexture, 0.0f, 0.0f,  0.0f, 2.0f, false);
 		m_scene->Draw(renderer);
 		Engine::Get().GetPS().Draw(Engine::Get().GetRenderer());
+
+		renderer.SetCameraEnabled(true);
+		m_scene->Draw(renderer);
+		Engine::Get().GetPS().Draw(renderer);
 
 		m_scoreText->Create(renderer, "Score: " + std::to_string(m_score), { 1.0f, 1.0f, 1.0f });
 		m_scoreText->Draw(renderer, 30, 30);
@@ -134,9 +136,9 @@ void SpaceGame::Draw(Renderer& renderer) {
 		m_livesText->Draw(renderer, 30, 100);
 		break;
 	case SpaceGame::GameState::GameOver:
-		m_gameOverText->Create(Engine::Get().GetRenderer(), "Game Over", Color{ 1.0f, 1.0f, 1.0f });
+		renderer.SetCameraEnabled(false);
+		m_gameOverText->Create(renderer, "Game Over", Color{ 1,1,1 });
 		m_gameOverText->Draw(renderer, 400, 400);
-
 		m_playText->Draw(renderer, 400, 450);
 		break;
 	default:
@@ -221,4 +223,5 @@ void SpaceGame::SpawnEnemy() {
 
 void SpaceGame::Shutdown() {
 	m_scene.reset();
+	m_scene = nullptr;
 }
